@@ -63,15 +63,15 @@ window.PROJECTS = [
   },
   {
     id: "save-our-ship",
-    short: "Internship at Skyfect: developer on an Unreal Engine game.",
+    short: "Internship at Skyfect: developer and programmer on an Unreal Engine game.",
     title: "Save Our Ship (SOS)",
     kind: "Internship · Skyfect",
     year: "2026",
-    desc: "Game developer internship at Skyfect (Sep – Dec 2026, remote). Worked as a developer on Save Our Ship (SOS), an Unreal Engine game: wrote gameplay code and implemented features as part of the programming team. Also prepared the enemy design and animation specification for six new enemies across Casino Island, Circus Island and ocean encounters: behaviour flows, player interactions and animation production lists for the design, animation and programming teams.",
+    desc: "Game developer internship at Skyfect (Sep – Dec 2026, remote). Worked as a developer on Save Our Ship (SOS), an Unreal Engine game: wrote gameplay code and implemented features as part of the programming team.",
     tech: "Unreal Engine",
     role: "Game Developer Intern (Programmer)",
     status: "Internship · Sep – Dec 2026",
-    tags: ["Gameplay programming", "Unreal Engine", "Enemy design"],
+    tags: ["Gameplay programming", "Unreal Engine", "Team development"],
     image: "",
     noImage: true,                              // no image yet: remove this line when a cover is added
     repo: "",
