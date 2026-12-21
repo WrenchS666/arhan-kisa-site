@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Exit — Case study — Arhan Kısa</title>
+<meta name="description" content="Last Exit: a multiplayer first-person bodycam parkour extraction shooter in Unreal Engine 5.8 and C++. Motion-matched movement, server-validated traversal, zombie AI, a scripted 400 m city, testing method and roadmap.">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="theme-color" content="#060607">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Last Exit — Case study — Arhan Kısa">
+<meta property="og:description" content="Multiplayer parkour movement with motion matching, predicted on the client and validated by the server, in a city full of zombies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23060607'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%236b5cff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600..800&family=IBM+Plex+Mono:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="page">
+<header class="hd">
+  <div class="row">
+    <a class="who" href="index.html"><i aria-hidden="true"></i>Arhan Kısa <span>[TR]</span></a>
+    <span class="role">Case study — Last Exit</span>
+    <div class="right">
+      <button class="menu-btn pill" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Case study">
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#network">Network</a>
+        <a href="#testing">Testing</a>
+        <a href="#status">Status</a>
+      </nav>
+      <a class="pill v" href="index.html#work">All work</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="cs-hero" aria-label="Case study header">
+  <div class="crumb"><div class="row">
+    <span class="k"><a href="index.html">Index</a> / <a href="index.html#work">Work</a></span>
+    <span class="k"><b>Last Exit</b></span>
+    <span class="k"><i>[03]</i> Case study</span>
+  </div></div>
+
+  <div class="cs-title"><div class="row"><div class="span-all">
+    <h1 class="stark"><span class="ln"><span class="rise">Last</span></span><span class="ln g"><span class="rise">Exit</span></span></h1>
+  </div></div></div>
+
+  <div class="cs-sub"><div class="row">
+    <div><p class="k">Personal project<br>Prototype · in development</p></div>
+    <div><p class="lede">A multiplayer first-person bodycam parkour extraction shooter (PvPvE), built in Unreal Engine 5.8 with C++. Movement beats firepower.</p>
+      <div class="pills" style="margin-top:22px" data-links="repo,contact"></div></div>
+    <dl class="meta-g">
+      <div><dt>Engine</dt><dd>UE 5.8.2</dd></div>
+      <div><dt>Language</dt><dd>C++ · Python</dd></div>
+      <div><dt>Role</dt><dd>Game Developer / Programmer</dd></div>
+      <div><dt>Team</dt><dd>Solo</dd></div>
+      <div><dt>Network</dt><dd>Listen server</dd></div>
+      <div><dt>Status</dt><dd>Prototype</dd></div>
+    </dl>
+  </div></div>
+
+  <div class="cover rule"><div class="row"><div class="span-all"><div data-slot="le-cover" data-label="Key visual" data-alt="Layout render of the Last Exit city around the extraction plaza"></div><p class="k figcap">Layout render from the city generator&#39;s output, not an in-engine screenshot.</p></div></div></div>
+</section>
+
+<!-- .01 OVERVIEW -->
+<section class="ch" id="overview">
+  <div class="row">
+    <div class="a"><div class="h-ix">.01</div><p class="k">Project overview</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">Overview</h2>
+      <p class="lede rv">Four squads of three spawn scattered across a dead, zombie-filled city. They find each other, pick a route over the rooftops, through apartments or down the streets, and race to get the whole squad onto a helicopter first.</p>
+      <div class="two rv">
+        <p class="body">The prototype's goal is the foundation, not content: a movement set that feels good, that a server can trust, and that has been measured under lag. Traversal is <b>predicted on the client</b> and checked again on the server. Animation runs on motion matching.</p>
+        <p class="body">Zombies are in and tested with two players. The pistol, revive and the AI companion are designed but <b>not built yet</b>. The status table at the end separates tested, implemented, in-progress and planned work, following the project's own roadmap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- .02 CONCEPT -->
+<section class="ch" id="concept">
+  <div class="row">
+    <div class="a"><div class="h-ix">.02</div><p class="k">Core gameplay concept</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">Five pillars</h2>
+      <ul class="pillars rv">
+        <li><span class="k">i</span><b>Parkour is the main verb</b><span>Every building is a possible route; the fastest path is vertical.</span></li>
+        <li><span class="k">ii</span><b>Reunite under pressure</b><span>Teammates spawn 40–60 m apart and must regroup before extraction.</span></li>
+        <li><span class="k">iii</span><b>Bodycam realism</b><span>Wide, slightly distorted, hand-held view; minimal HUD.</span></li>
+        <li><span class="k">iv</span><b>Guns are secondary</b><span>Planned: one noisy pistol that buys time and attracts zombies.</span></li>
+        <li><span class="k">v</span><b>Readable routes</b><span>Standardised heights, so players learn what they can vault, mantle or climb.</span></li>
+      </ul>
+      <h3 class="sub rv">Match flow — implemented</h3>
+      <pre class="code rv">WaitingForPlayers → Starting → InProgress → <span class="a">ExtractionAvailable</span> → ExtractionInProgress → Completed
+<span class="c">// extraction unlocks after 120 s · helicopter arrives in 45 s · all living teammates must be in the zone
+// a contested zone blocks extraction · leaving the zone aborts after a 5 s grace · first squad on board wins</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- .03 MEDIA: GAMEPLAY -->
+<section class="ch" id="gameplay">
+  <div class="row">
+    <div class="a"><div class="h-ix">.03</div><p class="k">Gameplay</p><p class="k">Screenshots &amp; video</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">In motion</h2>
+      <div class="mgrid rv">
+        <div class="m-a" data-slot="le-gameplay-1" data-label="Gameplay 01" data-alt="A player vaults over a barricade, seen from the host window"></div>
+        <div class="m-b" data-slot="le-gameplay-3" data-label="Gameplay 03" data-alt="A player in mid-jump, seen from the host window"></div>
+        <div class="m-c" data-slot="le-video" data-kind="Video" data-label="Gameplay video" data-alt="Host and client windows side by side in the movement gym" data-poster="assets/img/projects/last-exit/video-poster.jpg"></div>
+        <div class="m-d" data-slot="le-gameplay-2" data-label="Gameplay 02" data-alt="First-person client view during a low vault"></div>
+        <div class="m-e" data-slot="le-gym" data-label="Movement gym" data-alt="Movement gym lanes with a player mantling the car-sized block"></div>
+      </div>
+      <p class="k figcap">Two-player editor session in L_MovementGym, 13 December 2026.</p>
+    </div>
+  </div>
+</section>
+
+<!-- .04 ARCHITECTURE -->
+<section class="ch" id="architecture">
+  <div class="row">
+    <div class="a"><div class="h-ix">.04</div><p class="k">Technical architecture</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">Architecture</h2>
+      <p class="lede rv">One runtime C++ module and one editor module, no third-party code plugins. Engine plugins include Pose Search, Chooser, Motion Warping and IK Rig.</p>
+      <div class="two rv">
+        <pre class="code">Source/LastExit/
+  <span class="a">Core/</span>       GameMode · GameState · PlayerState
+              PlayerController · TeamSpawnPoint
+  <span class="a">Player/</span>     Character · Bodycam · Vitals
+  <span class="a">Movement/</span>   CharacterMovementComponent
+              ParkourComponent
+  <span class="a">Animation/</span>  GASPBridge · RetargetAnimInstance
+              TraversalWarping
+  <span class="a">AI/</span>         ZombieCharacter · AIController
+              HordeDirector · SpawnZone
+              ZombieSubsystem · HitFlinch
+  <span class="a">Match/</span>      ExtractionZone
+  <span class="a">UI/</span>         HUD (canvas, asset-free)
+Source/LastExitEditor/
+              Blueprint graph tools for scripts
+Tools/        editor-Python generators &amp; tests</pre>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Class</th><th>Owns</th><th>Authority</th></tr></thead>
+          <tbody>
+            <tr><td>LEGameMode</td><td>Teams, spawns, match phases, victory, team chat routing</td><td>Server</td></tr>
+            <tr><td>LEPlayerState</td><td>Team, life state (alive / downed), extracted flag</td><td>Server writes</td></tr>
+            <tr><td>LECharacter</td><td>Input, animation bridge, noise for AI, downed state</td><td>Server-auth movement</td></tr>
+            <tr><td>LEVitalsComponent</td><td>Health, stamina, fall damage</td><td>Server writes</td></tr>
+            <tr><td>LECharacterMovement</td><td>Sprint / crouch / slide sim, traversal state</td><td>Predicted + validated</td></tr>
+            <tr><td>LEParkourComponent</td><td>Obstacle scan, traversal choice, re-validation</td><td>Owner + server</td></tr>
+            <tr><td>LEHordeDirector</td><td>Zombie population, streaming, level of detail</td><td>Server only</td></tr>
+            <tr><td>LEExtractionZone</td><td>Extraction rules, helicopter state</td><td>Server decides</td></tr>
+          </tbody></table></div>
+      </div>
+      <figure class="fig rv" data-slot="le-arch" data-kind="Diagram" data-label="Architecture diagram" data-alt="System architecture: player, movement, animation, zombies and match state, coloured by authority" data-cap="Class diagram with authority per class"></figure>
+      <p class="k figcap">Fig. 1 — System architecture</p>
+    </div>
+  </div>
+</section>
+
+<!-- .05 GAS -->
+<section class="ch" id="motion">
+  <div class="row">
+    <div class="a"><div class="h-ix">.05</div><p class="k">Motion matching</p><p class="k">Health &amp; stamina</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">Motion matching</h2>
+      <p class="lede rv">The player runs on Epic's Game Animation Sample (GASP) 5.8. Its motion matching picks the pose; the movement component stays in charge of physics and prediction.</p>
+      <div class="two rv">
+        <pre class="code">ALECharacter
+ ├─ Mesh <span class="c">(hidden driver)</span>
+ │    <span class="a">ABP_LE_GASP</span>            <span class="c">// GASP motion matching</span>
+ ├─ VisibleBody
+ │    <span class="a">LERetargetAnimInstance</span> <span class="c">// retargeted every frame</span>
+ ├─ BodycamComponent         <span class="c">// local player only</span>
+ ├─ ParkourComponent         <span class="c">// scan + traversal chooser</span>
+ ├─ MotionWarping
+ └─ <span class="a">LEVitalsComponent</span>
+      Health, Stamina        <span class="c">// server writes</span></pre>
+        <div>
+          <p class="body">A hidden mannequin runs GASP's animation graph. Every pose is retargeted onto the visible survivor at runtime. C++ fills the graph's inputs each frame, and other players' characters get the same inputs from replicated movement.</p>
+          <p class="body">This replaced an earlier version built on the <b>Gameplay Ability System</b>. Once the new one had passed its tests, the old ability code was removed, and health and stamina moved to a small component that only the server changes.</p>
+        </div>
+      </div>
+      <h3 class="sub rv">Movement</h3>
+      <div class="tbl-wrap rv"><table class="tbl">
+          <thead><tr><th>Move</th><th>Speed</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Run</td><td>500 / 350 / 300 cm/s</td><td>Forward / strafe / backward</td></tr>
+            <tr><td>Sprint</td><td>700 cm/s</td><td>Drains stamina; runs into low obstacles and vaults them</td></tr>
+            <tr><td>Crouch</td><td>225 / 200 / 180 cm/s</td><td>Forward / strafe / backward</td></tr>
+            <tr><td>Slide</td><td>From sprint</td><td>Predicted custom movement mode, carried as a saved-move flag</td></tr>
+            <tr><td>Landing</td><td>By impact speed</td><td>Fall damage applied by the server</td></tr>
+            <tr><td>Downed</td><td>70 cm/s</td><td>Crawl only; zombies move on to other players</td></tr>
+          </tbody></table></div>
+      <figure class="fig rv" data-slot="le-traversal" data-kind="Diagram" data-label="Traversal flow" data-alt="Flow from the Space key through the obstacle scan and traversal chooser to server validation"></figure>
+      <p class="k figcap">Fig. 2 — Traversal flow</p>
+    </div>
+  </div>
+</section>
+
+<!-- .06 PARKOUR + MOVEMENT -->
+<section class="ch" id="parkour">
+  <div class="row">
+    <div class="a"><div class="h-ix">.06</div><p class="k">Parkour architecture</p><p class="k">Movement mechanics</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">Reading the obstacle</h2>
+      <p class="lede rv">Space first asks the parkour component for a traversal; only when there is none does Jump run. The scan measures the obstacle, then a chooser table picks the clip.</p>
+      <div class="two rv">
+        <div>
+          <p class="body">The scan finds the front ledge, height, top depth, back ledge and the floor behind, and checks that the capsule fits on top and beyond. Surfaces tagged <span class="mono">NoParkour</span> cannot be used.</p>
+          <p class="body">The chooser also looks at speed, gait and the current pose, so the clip starts from where the body already is. Motion warping then fits it to the front ledge, back ledge and back floor.</p>
+        </div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Obstacle</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Under 60 cm deep, clear landing</td><td>Hurdle</td></tr>
+            <tr><td>Deeper, or no landing behind</td><td>Mantle</td></tr>
+            <tr><td>Up to about 260 cm high</td><td>2.5 m climb</td></tr>
+            <tr><td>Heights in between</td><td>1.0 m and 2.5 m clips, warped to fit</td></tr>
+            <tr><td>400 cm wall</td><td>Refused</td></tr>
+          </tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- .07 ANIMATION -->
+<section class="ch" id="zombies">
+  <div class="row">
+    <div class="a"><div class="h-ix">.07</div><p class="k">Zombie AI</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">A city that<br>hunts back</h2>
+      <p class="lede rv">About 720 zombies live in the city at match start, spread over 629 zones. Only the ones near a player exist as actors: up to 32 at once, 48 during an extraction.</p>
+      <div class="two rv">
+        <div>
+          <p class="body">They see (26 m, 120° cone) and hear. Sprinting, landing and vaulting make noise; walking and crouching are silent. The state machine goes from idle and wander to investigate, chase, attack and search. Zombies cannot vault, mantle or climb, so <b>parkour is the escape</b>.</p>
+          <p class="body">Every hit plays a directional flinch on top of the running animation, and heavy hits stagger. The server decides the hit and all players see the same reaction. There is no player weapon yet, so these were tested with scripted damage.</p>
+        </div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Distance</th><th>AI updates</th><th>Net updates</th></tr></thead>
+          <tbody>
+            <tr><td>Under 25 m or fighting</td><td>5 per second</td><td>20 per second</td></tr>
+            <tr><td>Under 50 m</td><td>2.9 per second</td><td>10 per second</td></tr>
+            <tr><td>Under 80 m</td><td>1.25 per second</td><td>5 per second</td></tr>
+            <tr><td>80 m and beyond</td><td>0.7 per second</td><td>2 per second</td></tr>
+          </tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- .08 NETWORK -->
+<section class="ch" id="network">
+  <div class="row">
+    <div class="a"><div class="h-ix">.08</div><p class="k">Multiplayer replication</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">Trust the path,<br>not the client</h2>
+      <p class="lede rv">Server-authoritative and listen-server first, designed so that a dedicated server needs no gameplay changes.</p>
+      <div class="two rv">
+        <div>
+          <p class="body">Sprint, crouch and slide travel as flags in saved moves, and the server re-simulates them. Traversal is <b>predicted</b>: the client starts at once, then the server re-scans with 120 cm extra reach. It accepts the same family of move with the front ledge within 60 cm, and only montages from the traversal set. Anything else is rejected and corrected.</p>
+          <p class="body">The traversal RPC and the movement RPCs arrive separately. The server therefore starts its copy on the first client move made with the traversal running. It trusts positions only along the validated path and ends the traversal after the move on which the client left it, with the same exit velocity on both sides.</p>
+        </div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Data</th><th>Replication</th></tr></thead>
+          <tbody>
+            <tr><td>Match phase, timer, winner</td><td>GameState → all clients</td></tr>
+            <tr><td>Team, life state, extracted</td><td>PlayerState → all clients</td></tr>
+            <tr><td>Movement</td><td>CMC prediction + correction</td></tr>
+            <tr><td>Animation inputs</td><td>Rebuilt locally from replicated movement</td></tr>
+            <tr><td>Health / Stamina</td><td>All clients, server writes</td></tr>
+            <tr><td>Zombies</td><td>Within 130 m, 2–20 updates per second; idle ones go dormant</td></tr>
+            <tr><td>Warp targets</td><td>Replicated, same traversal for observers</td></tr>
+            <tr><td>Team messages</td><td>Server-routed, same team only</td></tr>
+          </tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- .09 TESTING -->
+<section class="ch" id="testing">
+  <div class="row">
+    <div class="a"><div class="h-ix">.09</div><p class="k">Multiplayer testing methodology</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">Testing method</h2>
+      <p class="lede rv">Two players in a listen-server PIE session with <span class="mono">NetEmulation.PktLag 120</span>, driven by repeatable console commands instead of hand play.</p>
+      <div class="two rv">
+        <pre class="code"><span class="c">// drive the test</span>
+le.Test.AutoRun 2          <span class="c">// run + sprint</span>
+le.Test.Target 2           <span class="c">// clients only</span>
+le.Test.Slide &lt;yaw&gt; 1
+le.Test.FakeTraversal      <span class="c">// forged request</span>
+le.Test.Report
+<span class="c">// observe</span>
+le.NetDebug 1  ·  le.GASPDebug 1  ·  le.ParkourDebug 1
+<span class="c">// scripted 2-player runs</span>
+py Tools/run_gasp_net_test.py
+py Tools/run_zombie_city_test.py</pre>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Test</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>40 cm barricade / window</td><td>Hurdle, 1 / 0 corrections</td></tr>
+            <tr><td>180 cm block</td><td>Mantle, <b>0 corrections</b></td></tr>
+            <tr><td>250 cm wall</td><td>Climb, <b>0 corrections</b></td></tr>
+            <tr><td>Forged traversal</td><td>Rejected by the server</td></tr>
+            <tr><td>Landing, slide</td><td>Correct on both machines</td></tr>
+            <tr><td>Zombie spawns</td><td>149 spawned across the city, 0 invalid</td></tr>
+            <tr><td>Zombie hits</td><td>14 of 14 played the same reaction on the client</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="mgrid rv"><div class="m-f" data-slot="le-nettest" data-label="Multiplayer test capture" data-alt="Host and client editor windows side by side: the client mantles while the host watches"></div></div>
+      <p class="k figcap">Image: host and client windows in L_MovementGym, separate from the measured runs above. Limits: movement tested in PIE on one machine at 120 ms simulated lag, zombies at 100 ms. There is no packaged or two-machine test yet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- .10 ENVIRONMENT -->
+<section class="ch" id="environment">
+  <div class="row">
+    <div class="a"><div class="h-ix">.10</div><p class="k">Level &amp; environment</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">A city built<br>by a script</h2>
+      <p class="lede rv"><span class="mono">L_City_PostApo</span> is a 400 × 400 m World Partition map laid out as 8 × 8 cells of 50 m with 14 m streets. An editor script generates it in about five minutes.</p>
+      <div class="two rv">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Area</th><th>Parkour role</th></tr></thead>
+          <tbody>
+            <tr><td>Plaza</td><td>Helipad and extraction; vaultable cover, overwatch mantle chain</td></tr>
+            <tr><td>Downtown</td><td>Vertical routes: window vaults, fire escapes, roof beams</td></tr>
+            <tr><td>Industrial</td><td>Crate → container → stacked container → roof</td></tr>
+            <tr><td>Shanty town</td><td>Low, dense roof-to-roof movement</td></tr>
+            <tr><td>Shops</td><td>Street-level vault lanes</td></tr>
+          </tbody></table></div>
+        <p class="body">Interiors follow fixed rules so routes stay open: a 170 cm band along outer walls, the doorways and both stair lanes stays empty, so window vaults and stairs are never blocked. Re-running the generator replaces only generated actors; hand-placed work is never touched. The output is 3,189 actors, including 90 merged Nanite buildings.</p>
+      </div>
+      <div class="mgrid rv">
+        <div class="m-c" data-slot="le-env-1" data-label="Environment 01" data-alt="Layout render of the whole 400 by 400 metre city"></div>
+        <div class="m-d" data-slot="le-env-2" data-label="Environment 02" data-alt="Layout render of apartment blocks with fire escapes"></div>
+        <div class="m-e" data-slot="le-env-3" data-label="Environment 03" data-alt="Layout render of the extraction plaza and helipad"></div>
+      </div>
+      <p class="k figcap">Layout renders drawn from the positions the generator outputs, not in-engine screenshots. Asset-pack props and shacks are simplified to boxes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- .11 PERFORMANCE -->
+<section class="ch" id="performance">
+  <div class="row">
+    <div class="a"><div class="h-ix">.11</div><p class="k">Performance measurements</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">Performance</h2>
+      <div class="perf rv">
+        <div><span class="k">City frame</span><b>6.7<small>ms</small></b><p>Standalone average at 1280 × 720, 99th percentile 8.1 ms. Measured before zombies were added.</p></div>
+        <div><span class="k">Zombie code</span><b>0.01<small>ms</small></b><p>AI and director per server frame, with 48 zombies active.</p></div>
+        <div><span class="k">Client, 48 zombies</span><b>85<small>fps</small></b><p>During an extraction at 960 × 540, with server and client sharing one GPU.</p></div>
+      </div>
+      <p class="k figcap" style="margin-top:20px">Captured with Tools/run_perf_test.py and Tools/run_zombie_perf.py. One machine. No packaged build has been profiled yet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- .12 CHALLENGES -->
+<section class="ch" id="challenges">
+  <div class="row">
+    <div class="a"><div class="h-ix">.12</div><p class="k">Development challenges</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">Problems solved</h2>
+      <ul class="chal rv">
+        <li><h3>Windows couldn't be vaulted in merged building meshes</h3><p><small>Fix</small>The top trace used to start at the sweep's impact point, which could sit inside the sill or lintel. It now starts at the top of the traversal band and steps down 15 cm at a time until it starts outside geometry, so it finds the sill under any lintel.</p></li>
+        <li><h3>Traversal RPCs and movement RPCs arrive separately</h3><p><small>Fix</small>The server starts its traversal copy on the first client move made with it running, trusts positions only along the validated path, and ends it after the move on which the client left.</p></li>
+        <li><h3>Epic's sample trusts the client</h3><p><small>Fix</small>The Game Animation Sample leaves traversal to the client. Here the server scans the obstacle again, rejects clips from outside the traversal set and keeps positions under its own control.</p></li>
+        <li><h3>Dozens of zombies asked for paths and sight checks all the time</h3><p><small>Fix</small>Only players count as something to see, so zombies never trace against each other. A new path is requested only when the goal has moved by more than 1.5 m or the last one ended.</p></li>
+        <li><h3>Generated stairs blocked doors and windows</h3><p><small>Fix</small>A scripted 2-player interior test found the clashes. Stair ramps and fire-escape landings were moved off doors and windows until every traversal was accepted.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- .13 STATUS -->
+<section class="ch" id="status">
+  <div class="row">
+    <div class="a"><div class="h-ix">.13</div><p class="k">Feature status</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">What exists today</h2>
+      <div class="stat-l rv"><span class="st tested">Tested in play</span><span class="st impl">Implemented</span><span class="st prog">In progress — awaiting test</span><span class="st plan">Planned</span></div>
+      <ul class="feat rv">
+        <li><b>Bodycam camera</b><p>Lens distortion, vignette, grain, bob, sway, landing kick, comfort slider</p><span class="st tested">Tested</span></li>
+        <li><b>Motion-matched movement</b><p>Sprint, jump, crouch, slide, hurdle, mantle, climb, landing</p><span class="st tested">Tested</span></li>
+        <li><b>Predicted, validated traversal</b><p>Two players at 120 ms simulated lag; forged requests rejected</p><span class="st tested">Tested</span></li>
+        <li><b>Health &amp; stamina, fall damage</b><p>Changed only by the server; sprint drains stamina</p><span class="st tested">Tested</span></li>
+        <li><b>Traversal animation</b><p>Chooser tables, motion warping, runtime retargeting (third-person body)</p><span class="st tested">Tested</span></li>
+        <li><b>Teams, spawns, match phase</b><p>Balanced assignment, per-team spawns, replicated phase and timer</p><span class="st tested">Tested</span></li>
+        <li><b>Post-apocalyptic city</b><p>400 × 400 m, interiors, scripted 2-player test</p><span class="st tested">Tested</span></li>
+        <li><b>Zombies</b><p>Sight and hearing, chase, attack, search, 629 population zones, extraction pressure</p><span class="st tested">Tested</span></li>
+        <li><b>Zombie hit reactions</b><p>Directional flinch, heavy-hit stagger, the same on every machine</p><span class="st tested">Tested</span></li>
+        <li><b>C++ project, generators, docs</b><p>Game, editor and server targets</p><span class="st impl">Implemented</span></li>
+        <li><b>Helicopter extraction &amp; victory</b><p>Extraction zone, helicopter states, match flow; graybox helicopter</p><span class="st prog">Awaiting test</span></li>
+        <li><b>Downed state</b><p>Crawl at 0 HP, no parkour; zombies ignore downed players</p><span class="st prog">Awaiting test</span></li>
+        <li><b>Teammate HUD &amp; team chat</b><p>Markers, distances, team-only messages; needs a same-team test</p><span class="st prog">Awaiting test</span></li>
+        <li class="plan"><b>First-person arms</b><p>Also ledge shimmy, ladder, wall-run</p><span class="st plan">Planned</span></li>
+        <li class="plan"><b>Pistol &amp; damage</b><p>Hitscan, magazine, reload, recoil</p><span class="st plan">Planned</span></li>
+        <li class="plan"><b>Revive, AI companion</b><p>Design written, not built</p><span class="st plan">Planned</span></li>
+        <li class="plan"><b>Sessions, packaged &amp; two-machine tests</b><p>Currently direct IP only</p><span class="st plan">Planned</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- .14 ROADMAP -->
+<section class="ch" id="roadmap">
+  <div class="row">
+    <div class="a"><div class="h-ix">.14</div><p class="k">Future development</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">Roadmap</h2>
+      <div class="road rv">
+        <div class="done"><span class="k"><i>Phases 1–3</i></span><h3>Foundation, movement, multiplayer</h3><ul><li class="ok">C++ project, generators</li><li class="ok">Motion-matched movement</li><li class="ok">Listen-server validation</li><li>Teammate HUD test</li><li>AI companion</li></ul></div>
+        <div><span class="k">Phase 4</span><h3>Combat</h3><ul><li class="ok">Zombies: population, AI, hits</li><li>Pistol: hitscan, reload, recoil</li><li>Gunshot noise</li></ul></div>
+        <div><span class="k">Phase 5</span><h3>Downed &amp; extraction</h3><ul><li>Revive and elimination</li><li>Play-test the downed state</li><li>Play-test helicopter flow</li></ul></div>
+        <div><span class="k">Phases 6–7</span><h3>Polish</h3><ul><li>First-person arms</li><li>Environment art, sound</li><li>Replication Graph, sessions</li></ul></div>
+      </div>
+      <p class="credits rv">Third-party content: animation system and animations from Epic's Game Animation Sample (UE-only licence); player and zombie characters and zombie animations from Mixamo; city props and buildings from the JustBStudios "Modular Post Apocalyptic Desert Environment" pack. All gameplay code, tools and level generation are the project's own. Details are in the repository's ThirdPartyAssets.md.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="pnav" aria-label="More">
+  <div class="row">
+    <a href="index.html#work" class="span-ab"><span class="k">← Back</span><strong>All work</strong></a>
+    <a href="index.html#contact"><span class="k">Next →</span><strong>Contact</strong></a>
+  </div>
+</nav>
+</main>
+
+<footer class="ft"><div class="row">
+  <span class="k">© <span data-year>2026</span> Arhan Kısa</span>
+  <span class="k">Source: github.com/WrenchS666/LastExit</span>
+  <a class="k" href="#main">Back to top ↑</a>
+</div></footer>
+</div>
+
+<script src="assets/js/content.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>UI.slots(); UI.reveal();</script>
+</body>
+</html>
