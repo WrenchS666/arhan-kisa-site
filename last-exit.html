@@ -77,7 +77,7 @@
       <p class="lede rv">Four squads of three spawn scattered across a dead, zombie-filled city. They find each other, pick a route over the rooftops, through apartments or down the streets, and race to get the whole squad onto a helicopter first.</p>
       <div class="two rv">
         <p class="body">The prototype's goal is the foundation, not content: a movement set that feels good, that a server can trust, and that has been measured under lag. Traversal is <b>predicted on the client</b> and checked again on the server. Animation runs on motion matching.</p>
-        <p class="body">Zombies are in and tested with two players. The pistol, revive and the AI companion are designed but <b>not built yet</b>. The status table at the end separates tested, implemented, in-progress and planned work, following the project's own roadmap.</p>
+        <p class="body">Zombies and an AI teammate are in and tested with two players. The pistol and revive are designed but <b>not built yet</b>. The status table at the end separates tested, implemented, in-progress and planned work, following the project's own roadmap.</p>
       </div>
     </div>
   </div>
@@ -141,6 +141,9 @@
   <span class="a">AI/</span>         ZombieCharacter · AIController
               HordeDirector · SpawnZone
               ZombieSubsystem · HitFlinch
+              CompanionAIController
+  <span class="a">World/</span>      Mechanism · Button · Ladder
+              BreakableGlass
   <span class="a">Match/</span>      ExtractionZone
   <span class="a">UI/</span>         HUD (canvas, asset-free)
 Source/LastExitEditor/
@@ -157,6 +160,8 @@ Tools/        editor-Python generators &amp; tests</pre>
             <tr><td>LEParkourComponent</td><td>Obstacle scan, traversal choice, re-validation</td><td>Owner + server</td></tr>
             <tr><td>LEHordeDirector</td><td>Zombie population, streaming, level of detail</td><td>Server only</td></tr>
             <tr><td>LEExtractionZone</td><td>Extraction rules, helicopter state</td><td>Server decides</td></tr>
+            <tr><td>LECompanionAIController</td><td>AI teammate: follow, four orders on keys 1–4</td><td>Server only</td></tr>
+            <tr><td>LEMechanism, LEButton</td><td>Elevators, bridges, barricades; pose from the server clock</td><td>Server decides</td></tr>
           </tbody></table></div>
       </div>
       <figure class="fig rv" data-slot="le-arch" data-kind="Diagram" data-label="Architecture diagram" data-alt="System architecture: player, movement, animation, zombies and match state, coloured by authority" data-cap="Class diagram with authority per class"></figure>
@@ -193,7 +198,7 @@ Tools/        editor-Python generators &amp; tests</pre>
           <thead><tr><th>Move</th><th>Speed</th><th>Notes</th></tr></thead>
           <tbody>
             <tr><td>Run</td><td>500 / 350 / 300 cm/s</td><td>Forward / strafe / backward</td></tr>
-            <tr><td>Sprint</td><td>700 cm/s</td><td>Drains stamina; runs into low obstacles and vaults them</td></tr>
+            <tr><td>Sprint</td><td>700 cm/s</td><td>Drains stamina; only runs, Space vaults or mantles</td></tr>
             <tr><td>Crouch</td><td>225 / 200 / 180 cm/s</td><td>Forward / strafe / backward</td></tr>
             <tr><td>Slide</td><td>From sprint</td><td>Predicted custom movement mode, carried as a saved-move flag</td></tr>
             <tr><td>Landing</td><td>By impact speed</td><td>Fall damage applied by the server</td></tr>
@@ -216,6 +221,7 @@ Tools/        editor-Python generators &amp; tests</pre>
         <div>
           <p class="body">The scan finds the front ledge, height, top depth, back ledge and the floor behind, and checks that the capsule fits on top and beyond. Surfaces tagged <span class="mono">NoParkour</span> cannot be used.</p>
           <p class="body">The chooser also looks at speed, gait and the current pose, so the clip starts from where the body already is. Motion warping then fits it to the front ledge, back ledge and back floor.</p>
+          <p class="body">The rules follow THE FINALS: sprinting never vaults on its own. In the air, pushing forward or holding Space catches any ledge in reach. Looking up and jumping climbs a facade sill to sill; jumping at a window dives through it and breaks the glass. Ladders are a predicted custom movement mode.</p>
         </div>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>Obstacle</th><th>Result</th></tr></thead>
@@ -224,6 +230,8 @@ Tools/        editor-Python generators &amp; tests</pre>
             <tr><td>Deeper, or no landing behind</td><td>Mantle</td></tr>
             <tr><td>Up to about 260 cm high</td><td>2.5 m climb</td></tr>
             <tr><td>Heights in between</td><td>1.0 m and 2.5 m clips, warped to fit</td></tr>
+            <tr><td>Window sill, looking up</td><td>Stand on the sill, then climb to the next one (one floor)</td></tr>
+            <tr><td>Window, jumping at it</td><td>Dive through; glass breaks on every machine</td></tr>
             <tr><td>400 cm wall</td><td>Refused</td></tr>
           </tbody></table></div>
       </div>
@@ -340,6 +348,7 @@ py Tools/run_zombie_city_test.py</pre>
             <tr><td>Shops</td><td>Street-level vault lanes</td></tr>
           </tbody></table></div>
         <p class="body">Interiors follow fixed rules so routes stay open: a 170 cm band along outer walls, the doorways and both stair lanes stays empty, so window vaults and stairs are never blocked. Re-running the generator replaces only generated actors; hand-placed work is never touched. The output is 3,189 actors, including 90 merged Nanite buildings.</p>
+        <p class="body">A second map, <span class="mono">L_TraversalGym</span>, tests level-design rules taken from THE FINALS. Its buildings are generated in Blender from one layout file: one to five floors, one interior rule (hallway, stairs on the left, exit on the right, roof hatch), climbable facades and breakable glass. It also has ladders, an open elevator, a roof bridge and a street barricade, all worked by buttons. A scripted two-player test at 100 ms lag climbs every stair flight and a four-floor facade, dives through windows and uses every mechanism.</p>
       </div>
       <div class="mgrid rv">
         <div class="m-c" data-slot="le-env-1" data-label="Environment 01" data-alt="Layout render of the whole 400 by 400 metre city"></div>
@@ -401,13 +410,15 @@ py Tools/run_zombie_city_test.py</pre>
         <li><b>Post-apocalyptic city</b><p>400 × 400 m, interiors, scripted 2-player test</p><span class="st tested">Tested</span></li>
         <li><b>Zombies</b><p>Sight and hearing, chase, attack, search, 629 population zones, extraction pressure</p><span class="st tested">Tested</span></li>
         <li><b>Zombie hit reactions</b><p>Directional flinch, heavy-hit stagger, the same on every machine</p><span class="st tested">Tested</span></li>
+        <li><b>AI teammate</b><p>Follows the player; keys 1–4: move here, hold, regroup, distract</p><span class="st tested">Tested</span></li>
+        <li><b>Traversal gym</b><p>Facade climbing, window dives, breakable glass, ladders, elevator, button bridge and barricade</p><span class="st tested">Tested</span></li>
         <li><b>C++ project, generators, docs</b><p>Game, editor and server targets</p><span class="st impl">Implemented</span></li>
         <li><b>Helicopter extraction &amp; victory</b><p>Extraction zone, helicopter states, match flow; graybox helicopter</p><span class="st prog">Awaiting test</span></li>
         <li><b>Downed state</b><p>Crawl at 0 HP, no parkour; zombies ignore downed players</p><span class="st prog">Awaiting test</span></li>
         <li><b>Teammate HUD &amp; team chat</b><p>Markers, distances, team-only messages; needs a same-team test</p><span class="st prog">Awaiting test</span></li>
-        <li class="plan"><b>First-person arms</b><p>Also ledge shimmy, ladder, wall-run</p><span class="st plan">Planned</span></li>
+        <li class="plan"><b>First-person arms</b><p>Also ledge shimmy, wall-run, ladder animation</p><span class="st plan">Planned</span></li>
         <li class="plan"><b>Pistol &amp; damage</b><p>Hitscan, magazine, reload, recoil</p><span class="st plan">Planned</span></li>
-        <li class="plan"><b>Revive, AI companion</b><p>Design written, not built</p><span class="st plan">Planned</span></li>
+        <li class="plan"><b>Revive</b><p>Design written, not built</p><span class="st plan">Planned</span></li>
         <li class="plan"><b>Sessions, packaged &amp; two-machine tests</b><p>Currently direct IP only</p><span class="st plan">Planned</span></li>
       </ul>
     </div>
@@ -421,7 +432,7 @@ py Tools/run_zombie_city_test.py</pre>
     <div class="span-bc">
       <h2 class="big rv">Roadmap</h2>
       <div class="road rv">
-        <div class="done"><span class="k"><i>Phases 1–3</i></span><h3>Foundation, movement, multiplayer</h3><ul><li class="ok">C++ project, generators</li><li class="ok">Motion-matched movement</li><li class="ok">Listen-server validation</li><li>Teammate HUD test</li><li>AI companion</li></ul></div>
+        <div class="done"><span class="k"><i>Phases 1–3</i></span><h3>Foundation, movement, multiplayer</h3><ul><li class="ok">C++ project, generators</li><li class="ok">Motion-matched movement</li><li class="ok">Listen-server validation</li><li>Teammate HUD test</li><li class="ok">AI companion</li></ul></div>
         <div><span class="k">Phase 4</span><h3>Combat</h3><ul><li class="ok">Zombies: population, AI, hits</li><li>Pistol: hitscan, reload, recoil</li><li>Gunshot noise</li></ul></div>
         <div><span class="k">Phase 5</span><h3>Downed &amp; extraction</h3><ul><li>Revive and elimination</li><li>Play-test the downed state</li><li>Play-test helicopter flow</li></ul></div>
         <div><span class="k">Phases 6–7</span><h3>Polish</h3><ul><li>First-person arms</li><li>Environment art, sound</li><li>Replication Graph, sessions</li></ul></div>
