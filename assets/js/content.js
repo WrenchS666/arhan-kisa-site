@@ -25,18 +25,17 @@ window.SITE = {
    Fill a value and the empty frame shows the image. Empty = intentionally blank frame.
 ---------------------------------------------------------------------------- */
 window.MEDIA = {
-  "le-cover":       "assets/img/projects/last-exit/cover.jpg",   // 21:9 layout render from build_postapo_city.py (not an in-engine shot)
-  "le-gameplay-1":  "assets/img/projects/last-exit/gameplay-1.jpg",   // 16:9 vault over a barricade, seen by the host
-  "le-gameplay-2":  "assets/img/projects/last-exit/gameplay-2.jpg",   // 4:3 vault, first-person client view
-  "le-gameplay-3":  "assets/img/projects/last-exit/gameplay-3.jpg",   // 4:5 jump, seen by the host
-  "le-video":       "assets/video/last-exit-movement-gym.mp4",   // local .mp4, or a YouTube embed URL "https://www.youtube.com/embed/VIDEO_ID"
-  "le-env-1":       "assets/img/projects/last-exit/env-1.jpg",   // 16:9 layout render — whole city
-  "le-env-2":       "assets/img/projects/last-exit/env-2.jpg",   // 4:3 layout render — fire escapes
-  "le-env-3":       "assets/img/projects/last-exit/env-3.jpg",   // 4:3 layout render — extraction plaza
-  "le-gym":         "assets/img/projects/last-exit/gym.jpg",   // 16:9 L_MovementGym lanes
+  "le-cover":       "assets/img/projects/last-exit/cover.jpg",          // 21:9 clock tower in the storm
+  "le-video":       "assets/video/last-exit-grayhollow.mp4",            // local .mp4, or a YouTube embed URL "https://www.youtube.com/embed/VIDEO_ID"
+  "le-gameplay-1":  "assets/img/projects/last-exit/gameplay-1.jpg",     // 16:9 stairs in the clock tower
+  "le-gameplay-2":  "assets/img/projects/last-exit/gameplay-2.jpg",     // 4:3 fire escape
+  "le-gameplay-3":  "assets/img/projects/last-exit/gameplay-3.jpg",     // 4:5 kick
+  "le-gameplay-4":  "assets/img/projects/last-exit/gameplay-4.jpg",     // 4:3 generator
+  "le-env-1":       "assets/img/projects/last-exit/env-1.jpg",          // 16:9 town and hospital from above
+  "le-env-2":       "assets/img/projects/last-exit/env-2.jpg",          // 4:3 clock movement
+  "le-env-3":       "assets/img/projects/last-exit/env-3.jpg",          // 4:3 bell
   "le-arch":        "assets/img/projects/last-exit/architecture.png",   // architecture diagram (PNG/SVG)
-  "le-traversal":         "assets/img/projects/last-exit/traversal.png",   // traversal flow diagram (PNG/SVG)
-  "le-nettest":     "assets/img/projects/last-exit/nettest.jpg",   // 16:7 two PIE windows, host + client
+  "le-traversal":   "assets/img/projects/last-exit/traversal.png",      // traversal flow diagram (PNG/SVG)
 };
 
 /* ----------------------------------------------------------------------------
@@ -48,11 +47,11 @@ window.MEDIA = {
 window.PROJECTS = [
   {
     id: "last-exit",
-    short: "Multiplayer parkour shooter. Movement, networking, zombie AI and an AI teammate in UE5 / C++.",
+    short: "Multiplayer parkour shooter. Movement, networking, zombie AI and a scripted forest town in UE5 / C++.",
     title: "Last Exit",
     kind: "Personal project",
     year: "2026",
-    desc: "Multiplayer first-person bodycam parkour extraction shooter (PvPvE). Four squads race over rooftops to a helicopter; movement beats firepower. Zombies already roam the city, and an AI teammate follows orders.",
+    desc: "Multiplayer first-person bodycam parkour extraction shooter (PvPvE). Four squads cross a dead forest town, start its generators and race to a helicopter on the hospital roof; movement beats firepower.",
     tech: "Unreal Engine 5.8 · C++",
     role: "Game Developer / Programmer",
     status: "Prototype · in development",
@@ -156,7 +155,7 @@ window.PROJECTS = [
     title: "Level & test generators",
     kind: "Tooling · part of Last Exit",
     year: "2026",
-    desc: "Unreal editor Python scripts that build the graybox city, the movement gym and the 400 m city, place its zombie zones, and run scripted 2-player and performance tests. A Blender script generates the traversal gym's buildings from one layout file.",
+    desc: "Python that writes a whole forest town: plan, terrain, buildings, machines and 32,400 plants, then imports and places them in Unreal. Other scripts make the zombies and their animations and run the scripted 2-player tests.",
     tech: "Python · Unreal Editor",
     role: "Game Developer / Programmer",
     status: "In use",
