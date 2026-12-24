@@ -112,13 +112,13 @@
     <div class="span-bc">
       <h2 class="big rv">In motion</h2>
       <div class="mgrid rv">
-        <div class="m-c" data-slot="le-video" data-kind="Video" data-label="Gameplay video" data-alt="Gameplay in Grayhollow: street, clock tower, church stair, fire escape, generator, kick and grapple hook" data-poster="assets/img/projects/last-exit/video-poster.jpg"></div>
+        <div class="m-c" data-slot="le-video" data-kind="Video" data-label="Gameplay video" data-alt="One uncut run through Grayhollow: woods, a white house, a horde in the yard, the clock tower and its generator" data-poster="assets/img/projects/last-exit/video-poster.jpg"></div>
         <div class="m-a" data-slot="le-gameplay-1" data-label="Gameplay 01" data-alt="Running up the wooden stairs inside the clock tower"></div>
         <div class="m-b" data-slot="le-gameplay-3" data-label="Gameplay 03" data-alt="A kick knocks a zombie down"></div>
         <div class="m-d" data-slot="le-gameplay-2" data-label="Gameplay 02" data-alt="A horde closes in between bare trees"></div>
-        <div class="m-e" data-slot="le-gameplay-4" data-label="Gameplay 04" data-alt="Starting a diesel generator in the sawmill"></div>
+        <div class="m-e" data-slot="le-gameplay-4" data-label="Gameplay 04" data-alt="The switch cabinet of the generator in the clock tower, lever up"></div>
       </div>
-      <p class="k figcap">Video and stairs, kick and generator: the earlier look of L_Grayhollow, 23 December 2026. Horde: 24 December 2026. All in-engine with scripted input.</p>
+      <p class="k figcap">Video, generator and horde: 24 December 2026. Stairs and kick: the earlier look of L_Grayhollow, 23 December 2026. All in-engine with scripted input.</p>
     </div>
   </div>
 </section>
@@ -359,7 +359,7 @@ py Tools/run_traversal_gym_test.py</pre>
             <tr><td>Sawmill, market hall</td><td>Diesel sets, galleries, machines as cover</td></tr>
             <tr><td>Hospital, nine floors</td><td>Broken stairs, scaffold, lift shaft, beams, helipad on the roof</td></tr>
           </tbody></table></div>
-        <p class="body">Python writes the whole plan, the terrain and the building meshes, and an editor script imports and places them: 1,458 pieces and about 24,800 trees and plants. Many surfaces, plants and props are Poly Haven scans. The houses with their furnished rooms, the clock tower, the generators and the saw line are modelled in code. Re-running it replaces only generated actors.</p>
+        <p class="body">Python writes the whole plan, the terrain and the building meshes, and an editor script imports and places them: 1,458 pieces and about 24,800 trees and plants. Many surfaces, plants and props are Poly Haven scans. The houses with their furnished rooms, the clock tower, the generators, the saw line and the rescue helicopter are modelled in Blender 5.3 by Python scripts. Re-running it replaces only generated actors.</p>
         <p class="body"><span class="mono">L_Chinatown</span> is the second playable map, picked in the menu: a 1990s Chinatown between New York and Hong Kong, at night, in rain, fog and neon. It is built by the same scripts.</p>
         <p class="body">A test map, <span class="mono">L_TraversalGym</span>, checks level-design rules taken from THE FINALS: climbable facades, breakable glass, ladders, an open elevator, a roof bridge and a street barricade. A scripted two-player test at 100 ms lag uses every one of them.</p>
       </div>
@@ -431,7 +431,7 @@ py Tools/run_traversal_gym_test.py</pre>
         <li><b>AI teammate</b><p>Follows the player; keys 1–5: move here, hold, regroup, distract, revive</p><span class="st tested">Tested</span></li>
         <li><b>Traversal gym</b><p>Facade climbing, window dives, breakable glass, ladders, elevator, button bridge and barricade</p><span class="st tested">Tested</span></li>
         <li><b>C++ project, generators, docs</b><p>Game, editor and server targets</p><span class="st impl">Implemented</span></li>
-        <li><b>Generators, gates &amp; extraction</b><p>Three generators open the hospital; helicopter states, victory; graybox helicopter</p><span class="st tested">Tested</span></li>
+        <li><b>Generators, gates &amp; extraction</b><p>Three generators open the hospital; helicopter states, victory; modelled helicopter with turning rotors</p><span class="st tested">Tested</span></li>
         <li><b>Sound</b><p>Zombie voices, footsteps by surface, forest, storm, pistol, cut from recordings</p><span class="st impl">Implemented</span></li>
         <li><b>Downed state</b><p>Crawl at 0 HP, no parkour; zombies ignore downed players</p><span class="st prog">Awaiting test</span></li>
         <li><b>Teammate HUD &amp; team chat</b><p>Markers, distances, team-only messages; needs a same-team test</p><span class="st prog">Awaiting test</span></li>
