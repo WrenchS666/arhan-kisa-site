@@ -25,15 +25,15 @@ window.SITE = {
    Fill a value and the empty frame shows the image. Empty = intentionally blank frame.
 ---------------------------------------------------------------------------- */
 window.MEDIA = {
-  "le-cover":       "assets/img/projects/last-exit/cover.jpg",          // 21:9 clock tower in the storm
+  "le-cover":       "assets/img/projects/last-exit/cover.jpg",          // 21:9 white house in the fog
   "le-video":       "assets/video/last-exit-grayhollow.mp4",            // local .mp4, or a YouTube embed URL "https://www.youtube.com/embed/VIDEO_ID"
   "le-gameplay-1":  "assets/img/projects/last-exit/gameplay-1.jpg",     // 16:9 stairs in the clock tower
-  "le-gameplay-2":  "assets/img/projects/last-exit/gameplay-2.jpg",     // 4:3 fire escape
+  "le-gameplay-2":  "assets/img/projects/last-exit/gameplay-2.jpg",     // 4:3 horde
   "le-gameplay-3":  "assets/img/projects/last-exit/gameplay-3.jpg",     // 4:5 kick
   "le-gameplay-4":  "assets/img/projects/last-exit/gameplay-4.jpg",     // 4:3 generator
-  "le-env-1":       "assets/img/projects/last-exit/env-1.jpg",          // 16:9 town and hospital from above
-  "le-env-2":       "assets/img/projects/last-exit/env-2.jpg",          // 4:3 clock movement
-  "le-env-3":       "assets/img/projects/last-exit/env-3.jpg",          // 4:3 bell
+  "le-env-1":       "assets/img/projects/last-exit/env-1.jpg",          // 16:9 white house
+  "le-env-2":       "assets/img/projects/last-exit/env-2.jpg",          // 4:3 living room
+  "le-env-3":       "assets/img/projects/last-exit/env-3.jpg",          // 4:3 Chinatown
   "le-arch":        "assets/img/projects/last-exit/architecture.png",   // architecture diagram (PNG/SVG)
   "le-traversal":   "assets/img/projects/last-exit/traversal.png",      // traversal flow diagram (PNG/SVG)
 };
@@ -47,7 +47,7 @@ window.MEDIA = {
 window.PROJECTS = [
   {
     id: "last-exit",
-    short: "Multiplayer parkour shooter. Movement, networking, zombie AI and a scripted forest town in UE5 / C++.",
+    short: "Multiplayer parkour shooter. Movement, networking, zombie hordes and two scripted maps in UE5 / C++.",
     title: "Last Exit",
     kind: "Personal project",
     year: "2026",
@@ -56,7 +56,7 @@ window.PROJECTS = [
     role: "Game Developer / Programmer",
     status: "Prototype · in development",
     tags: ["Motion matching", "Replication", "Zombie AI", "Parkour"],
-    image: "assets/img/projects/last-exit/gameplay-1.jpg",
+    image: "assets/img/projects/last-exit/env-1.jpg",
     repo: "https://github.com/WrenchS666/LastExit/tree/gasp-rebuild",
     caseStudy: "last-exit.html",
   },
@@ -155,7 +155,7 @@ window.PROJECTS = [
     title: "Level & test generators",
     kind: "Tooling · part of Last Exit",
     year: "2026",
-    desc: "Python that writes a whole forest town: plan, terrain, buildings, machines and 32,400 plants, then imports and places them in Unreal. Other scripts make the zombies and their animations and run the scripted 2-player tests.",
+    desc: "Python that writes a whole forest town: plan, terrain, houses with furnished rooms, machines and thousands of plants, then imports and places them in Unreal. Other scripts make the zombies and their animations and run the scripted 2-player tests.",
     tech: "Python · Unreal Editor",
     role: "Game Developer / Programmer",
     status: "In use",
