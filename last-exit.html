@@ -74,7 +74,7 @@
     <div class="a"><div class="h-ix">.01</div><p class="k">Project overview</p></div>
     <div class="span-bc">
       <h2 class="big rv">Overview</h2>
-      <p class="lede rv">Four squads of three spawn in the woods around a dead mill town. They find each other, pick a route over the rooftops, through houses or down the streets, start three generators to open the hospital gates, and race to its roof to get the whole squad onto a helicopter first.</p>
+      <p class="lede rv">Four squads of three spawn in the woods around a dead mill town. They find each other, pick a route over the rooftops, through houses or down the streets, throw the breakers on the roofs, start three generators to open the hospital gates, and race to its roof to get the whole squad onto a helicopter first.</p>
       <div class="two rv">
         <p class="body">The prototype's goal is the foundation, not content: a movement set that feels good, that a server can trust, and that has been measured under lag. Traversal is <b>predicted on the client</b> and checked again on the server. Animation runs on motion matching.</p>
         <p class="body">Zombies that attack in waves, an AI teammate, a pistol, a kick and a grapple hook are in and tested, on two maps. Reviving a downed teammate is <b>built but not play-tested yet</b>. The status table at the end separates tested, implemented, in-progress and planned work, following the project's own roadmap.</p>
@@ -93,7 +93,7 @@
         <li><span class="k">i</span><b>Parkour is the main verb</b><span>Every building is a possible route; the fastest path is vertical.</span></li>
         <li><span class="k">ii</span><b>Reunite under pressure</b><span>Teammates spawn 40–60 m apart and must regroup before extraction.</span></li>
         <li><span class="k">iii</span><b>Bodycam realism</b><span>Wide, slightly distorted, hand-held view; minimal HUD.</span></li>
-        <li><span class="k">iv</span><b>Guns are secondary</b><span>One noisy pistol. It stuns zombies, never kills them, and draws more.</span></li>
+        <li><span class="k">iv</span><b>Guns are secondary</b><span>One noisy pistol. What a shot does depends on where it lands, and every shot draws more of them.</span></li>
         <li><span class="k">v</span><b>Readable routes</b><span>Standardised heights, so players learn what they can vault, mantle or climb.</span></li>
       </ul>
       <h3 class="sub rv">Match flow — implemented</h3>
@@ -118,7 +118,7 @@
         <div class="m-d" data-slot="le-gameplay-2" data-label="Gameplay 02" data-alt="A horde closes in between bare trees"></div>
         <div class="m-e" data-slot="le-gameplay-4" data-label="Gameplay 04" data-alt="The switch cabinet of the generator in the clock tower, lever up"></div>
       </div>
-      <p class="k figcap">Video, generator and horde: 24 December 2026. Stairs and kick: the earlier look of L_Grayhollow, 23 December 2026. All in-engine with scripted input.</p>
+      <p class="k figcap">Video, generator and horde: 24 December 2026, L_Grayhollow. Stairs and kick: the earlier look of L_Grayhollow, 23 December 2026. All in-engine with scripted input.</p>
     </div>
   </div>
 </section>
@@ -257,7 +257,7 @@ Tools/        editor-Python generators &amp; tests</pre>
       <div class="two rv">
         <div>
           <p class="body">They see (21 m, 120° cone) and hear. Sprinting, landing and vaulting make noise; walking and crouching are silent. The state machine goes from idle and wander to investigate, chase, attack and search. Zombies cannot vault, mantle or climb, so <b>parkour is the escape</b>.</p>
-          <p class="body">Every hit plays a directional flinch on top of the running animation, and heavy hits stagger. The server decides the hit and all players see the same reaction. The pistol stuns, the kick knocks down, nothing the player has kills. At most five residents go after one player; the horde ignores that limit. Walks, runs and get-ups come from motion capture.</p>
+          <p class="body">Where a zombie is hit decides how it goes down: 14 falls for head, chest, belly, shoulders, legs and kick, from the front, the back and the sides. A shot leg limps afterwards, a shot arm hangs. The server decides the hit and tells every machine which reaction to play. Changes between clips are inertialized, so nothing pops. At most five residents go after one player; the horde ignores that limit. Walks, runs and get-ups come from motion capture.</p>
         </div>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>Distance</th><th>AI updates</th><th>Net updates</th></tr></thead>
@@ -268,6 +268,10 @@ Tools/        editor-Python generators &amp; tests</pre>
             <tr><td>80 m and beyond</td><td>0.7 per second</td><td>2 per second</td></tr>
           </tbody></table></div>
       </div>
+      <h3 class="sub rv">Reasons to go up</h3>
+      <p class="body rv">Each generator is locked until its breaker is thrown, and the breakers stand on the roofs. Every second wave also brings gas: 24 seconds of warning, then the streets hurt and only the roofs are safe.</p>
+      <div class="mgrid rv"><div class="m-c" data-slot="le-combat" data-kind="Video" data-label="Hits, gas and roof" data-alt="Zombies fall differently by where they are shot; gas fills the street; up a fire escape to the roof breaker" data-poster="assets/img/projects/last-exit/combat-poster.jpg"></div></div>
+      <p class="k figcap">Test reel, L_Chinatown, 24 December 2026, scripted input, no sound.</p>
     </div>
   </div>
 </section>
@@ -425,14 +429,16 @@ py Tools/run_traversal_gym_test.py</pre>
         <li><b>Horde waves</b><p>Warning, surge, calm; bigger each time, the same clock on every machine</p><span class="st tested">Tested</span></li>
         <li><b>Chinatown map</b><p>Second map, chosen in the menu; 1990s, night, neon, rain</p><span class="st impl">Implemented</span></li>
         <li><b>Menu, lobby, Steam sessions</b><p>Host, join, squads, ready, chat; Steam invites await a two-machine test</p><span class="st impl">Implemented</span></li>
-        <li><b>Zombie hit reactions</b><p>Directional flinch, heavy-hit stagger, the same on every machine</p><span class="st tested">Tested</span></li>
-        <li><b>Pistol &amp; weapon light</b><p>Magazine, reload, recoil; stuns zombies, noise draws them</p><span class="st tested">Tested</span></li>
+        <li><b>Zombie hit reactions</b><p>14 falls by body part and side, get-ups, limping, blood; the new falls are tested in single player</p><span class="st tested">Tested</span></li>
+        <li><b>Pistol &amp; weapon light</b><p>Magazine, reload, recoil; noise draws zombies</p><span class="st tested">Tested</span></li>
         <li><b>Kick &amp; grapple hook</b><p>Knocks zombies down; pulls the player up to 28 m, predicted</p><span class="st tested">Tested</span></li>
         <li><b>AI teammate</b><p>Follows the player; keys 1–5: move here, hold, regroup, distract, revive</p><span class="st tested">Tested</span></li>
         <li><b>Traversal gym</b><p>Facade climbing, window dives, breakable glass, ladders, elevator, button bridge and barricade</p><span class="st tested">Tested</span></li>
         <li><b>C++ project, generators, docs</b><p>Game, editor and server targets</p><span class="st impl">Implemented</span></li>
         <li><b>Generators, gates &amp; extraction</b><p>Three generators open the hospital; helicopter states, victory; modelled helicopter with turning rotors</p><span class="st tested">Tested</span></li>
         <li><b>Sound</b><p>Zombie voices, footsteps by surface, forest, storm, pistol, cut from recordings</p><span class="st impl">Implemented</span></li>
+        <li><b>Roof breakers &amp; gas waves</b><p>Generators locked until the breaker on the roof is on; gas in the streets every second wave</p><span class="st tested">Tested</span></li>
+        <li><b>Physical zombie bodies</b><p>Active ragdoll with 17 bodies, damage and balance by body part, corpses that react to bullets</p><span class="st prog">Awaiting test</span></li>
         <li><b>Downed state</b><p>Crawl at 0 HP, no parkour; zombies ignore downed players</p><span class="st prog">Awaiting test</span></li>
         <li><b>Teammate HUD &amp; team chat</b><p>Markers, distances, team-only messages; needs a same-team test</p><span class="st prog">Awaiting test</span></li>
         <li class="plan"><b>More movement</b><p>Ledge shimmy, wall-run</p><span class="st plan">Planned</span></li>

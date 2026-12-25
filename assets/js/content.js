@@ -27,6 +27,7 @@ window.SITE = {
 window.MEDIA = {
   "le-cover":       "assets/img/projects/last-exit/cover.jpg",          // 21:9 white house in the fog
   "le-video":       "assets/video/last-exit-gameplay.mp4",            // local .mp4, or a YouTube embed URL "https://www.youtube.com/embed/VIDEO_ID"
+  "le-combat":      "assets/video/last-exit-combat.mp4",              // hits, gas, roof breaker
   "le-gameplay-1":  "assets/img/projects/last-exit/gameplay-1.jpg",     // 16:9 stairs in the clock tower
   "le-gameplay-2":  "assets/img/projects/last-exit/gameplay-2.jpg",     // 4:3 horde
   "le-gameplay-3":  "assets/img/projects/last-exit/gameplay-3.jpg",     // 4:5 kick
