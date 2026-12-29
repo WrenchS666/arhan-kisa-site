@@ -62,7 +62,8 @@ window.PROJECTS = [
     status: "Prototype · in development",
     tags: ["Motion matching", "Replication", "Zombie AI", "Parkour"],
     image: "assets/img/projects/last-exit/env-1.jpg",
-    repo: "https://github.com/WrenchS666/LastExit",
+    repo: "https://github.com/WrenchS666/LastExit-Game",
+    repoLabel: "Download & play",
     caseStudy: "last-exit.html",
   },
   {
@@ -166,6 +167,6 @@ window.PROJECTS = [
     status: "In use",
     tags: ["Editor scripting", "Automated tests"],
     image: "assets/img/projects/le-tools/cover.jpg",
-    repo: "https://github.com/WrenchS666/LastExit/tree/main/Tools",
+    repo: "",
   },
 ];

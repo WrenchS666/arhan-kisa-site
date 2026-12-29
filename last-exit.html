@@ -422,7 +422,7 @@ py Tools/run_traversal_gym_test.py</pre>
     <div class="a"><div class="h-ix">.13</div><p class="k">Development challenges</p></div>
     <div class="span-bc">
       <h2 class="big rv">Problems solved</h2>
-      <p class="lede rv">The full log, with the detours and what is still open, is in the repository: <a href="https://github.com/WrenchS666/LastExit/blob/main/Docs/DevLog.md" target="_blank" rel="noopener" style="text-decoration:underline">Docs/DevLog.md</a>.</p>
+      <p class="lede rv">The full log, with the detours and what is still open, is on GitHub: <a href="https://github.com/WrenchS666/LastExit-Game/blob/main/DevLog.md" target="_blank" rel="noopener" style="text-decoration:underline">DevLog.md</a>.</p>
       <ul class="chal rv">
         <li><h3>Models stood in each other on both maps</h3><p><small>Fix</small>The plan was checked with collision boxes, but a player sees triangles. A tool now compares the visible triangles of the finished level and moves loose things to the nearest free place. Its first result was wrong, because it read symmetric meshes mirrored; it was thrown away and calculated again. A second pass over the rebuilt maps found three tiny overlaps in one and none in the other.</p></li>
         <li><h3>A crash on the first jump of the second match</h3><p><small>Fix</small>It only appeared in the first match over Steam. A loaded asset sat in a plain static pointer and was collected on the way to the next map. Such references are now held where the garbage collector sees them.</p></li>
@@ -489,7 +489,7 @@ py Tools/run_traversal_gym_test.py</pre>
         <div><span class="k">Phase 5</span><h3>Downed &amp; extraction</h3><ul><li>Play-test the revive</li><li>Play-test the downed state</li><li class="ok">Generators, gates, helicopter flow</li></ul></div>
         <div><span class="k">Phases 6–7</span><h3>Polish</h3><ul><li class="ok">Environment art, sound</li><li class="ok">Helicopter model</li><li class="ok">Interface</li><li class="ok">Sessions, lobby</li><li>Replication Graph</li></ul></div>
       </div>
-      <p class="credits rv">Third-party content: animation system and animations from Epic's Game Animation Sample (UE-only licence); the player character from Mixamo; surfaces, plants and props from Poly Haven (CC0); zombie bodies based on MakeHuman (CC0); some zombie movements from the CMU Graphics Lab motion capture database (mocap.cs.cmu.edu). The other zombie animations, the pistol, the buildings, all gameplay code, tools and level generation are the project's own. Details are in the repository's ThirdPartyAssets.md.</p>
+      <p class="credits rv">Third-party content: animation system and animations from Epic's Game Animation Sample (UE-only licence); the player character from Mixamo; surfaces, plants and props from Poly Haven (CC0); zombie bodies based on MakeHuman (CC0); some zombie movements from the CMU Graphics Lab motion capture database (mocap.cs.cmu.edu). The other zombie animations, the pistol, the buildings, all gameplay code, tools and level generation are the project's own. Credits are in the game's repository.</p>
     </div>
   </div>
 </section>
@@ -504,7 +504,7 @@ py Tools/run_traversal_gym_test.py</pre>
 
 <footer class="ft"><div class="row">
   <span class="k">© <span data-year>2026</span> Arhan Kısa</span>
-  <span class="k">Source: github.com/WrenchS666/LastExit</span>
+  <span class="k">Game: github.com/WrenchS666/LastExit-Game</span>
   <a class="k" href="#main">Back to top ↑</a>
 </div></footer>
 </div>
