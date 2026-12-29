@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAST EXIT — Oyunu indir / Download</title>
+<meta name="description" content="LAST EXIT: oyunu Windows için indir ve arkadaşlarınla oyna. Download the game for Windows and play with friends.">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="theme-color" content="#060607">
+<meta property="og:title" content="LAST EXIT — Oyunu indir">
+<meta property="og:description" content="Windows için tek dosya, ücretsiz. İndir, Steam'i aç, oyna.">
+<meta property="og:image" content="https://arhan-kisa.vercel.app/assets/img/projects/last-exit/ui-1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a8549'/%3E%3Cpath d='M3 7h6V4l5 4-5 4V9H3z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(20px,5vw,56px) 16px 64px}
+.shot{border:1px solid var(--line-2);width:100%;height:auto;margin-top:clamp(24px,4vw,40px)}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#0a8549;color:#fff;border:3px solid #fff;border-radius:6px;padding:clamp(16px,3vw,26px) clamp(18px,3.4vw,34px);margin-top:28px;transition:background .2s}
+.dl:hover{background:#0c9d57}
+.dl:focus-visible{outline:3px solid #54cf8b}
+.dl b{display:block;font:800 clamp(28px,6.4vw,60px)/1 var(--sans);letter-spacing:-.03em;text-transform:uppercase}
+.dl small{display:block;margin-top:8px;font:500 clamp(13px,1.6vw,16px)/1.4 var(--mono)}
+.dl svg{flex:none;width:clamp(40px,8vw,72px);height:auto}
+.note{margin-top:14px;font-size:15px;color:var(--fg-2)}
+.phone{display:none;margin-top:16px;border:1px solid var(--amber);border-radius:6px;padding:14px 16px;font-size:15px;color:var(--fg)}
+.phone button{margin-top:10px}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);margin-top:clamp(36px,6vw,60px)}
+.langs h2{font:700 24px/1.1 var(--sans);letter-spacing:-.02em;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
+.langs ol{list-style:none;counter-reset:n}
+.langs li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--fg-2)}
+.langs li::before{content:counter(n);font:700 20px/1.2 var(--sans);color:#54cf8b}
+.langs li b{color:var(--fg);font-weight:600}
+.wrap .pill{text-transform:none}
+.foot{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:760px){.langs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="stark" lang="en">Last <span class="g">Exit</span></h1>
+  <a class="dl" id="dl" href="https://github.com/WrenchS666/LastExit-Game/releases/latest/download/LAST-EXIT.exe">
+    <span><b lang="tr">Oyunu indir</b><small lang="en">Download the game · Windows · 1.3 GB · free</small></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 2v13M6 10l6 6 6-6M3 21h18"/></svg>
+  </a>
+  <p class="note" lang="tr">Tek dosya, kayıt ya da GitHub hesabı gerekmez. Windows 10 / 11 bilgisayar ve 3 GB boş yer ister.</p>
+  <div class="phone" id="phone"><span lang="tr">Telefondasın. Oyun sadece Windows bilgisayarda çalışır: bu sayfayı bilgisayarında aç.</span><br><span lang="en">You are on a phone. The game runs on Windows only: open this page on your computer.</span><br>
+    <button class="pill w lg" id="copy" type="button">Bağlantıyı kopyala / Copy link</button></div>
+
+  <div class="langs">
+    <section lang="tr"><h2>Nasıl oynanır</h2><ol>
+      <li><span><b>Yeşil düğmeye bas.</b> Dosya "İndirilenler" klasörüne iner. Tarayıcı sorarsa "Sakla" de.</span></li>
+      <li><span><b>Steam'i aç</b> ve kendi hesabınla giriş yap. Arkadaşınla oynamak için gerekli.</span></li>
+      <li><span><b>LAST-EXIT dosyasına çift tıkla.</b> Windows uyarı gösterirse "Ek bilgi", sonra "Yine de çalıştır" de. Dosyanın ücretli imzası olmadığı için sorar. İlk açılış biraz sürer.</span></li>
+      <li><span><b>Arkadaşına katıl:</b> JOIN MATCH'e bas ve maçı seç, ya da onun gördüğü Steam kodunu yaz.</span></li>
+      <li><span><b>Maçı sen kuracaksan:</b> HOST MATCH, sonra OPEN LOBBY. "Who can find it" satırında STEAM yazmalı.</span></li>
+    </ol></section>
+    <section lang="en"><h2>How to play</h2><ol>
+      <li><span><b>Press the green button.</b> The file goes to your Downloads folder. If the browser asks, choose "Keep".</span></li>
+      <li><span><b>Start Steam</b> and sign in with your own account. You need it to play with friends.</span></li>
+      <li><span><b>Double-click LAST-EXIT.</b> If Windows shows a warning, choose "More info", then "Run anyway". It asks because the file has no paid signature. The first start takes a while.</span></li>
+      <li><span><b>Join a friend:</b> press JOIN MATCH and choose the match, or type the Steam code your friend sees.</span></li>
+      <li><span><b>To host:</b> HOST MATCH, then OPEN LOBBY. "Who can find it" must say STEAM.</span></li>
+    </ol></section>
+  </div>
+
+  <img class="shot" src="/assets/img/projects/last-exit/ui-1.jpg" width="1600" height="900" alt="LAST EXIT ana menüsü">
+  <div class="foot">
+    <a class="pill" href="/last-exit.html">Oyun hakkında / About the game →</a>
+    <a class="pill" href="https://github.com/WrenchS666/LastExit-Game/issues" target="_blank" rel="noopener">Sorun bildir / Report a problem ↗</a>
+  </div>
+</main>
+<script>
+if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) document.getElementById("phone").style.display = "block";
+document.getElementById("copy").addEventListener("click", async (e) => {
+  try { await navigator.clipboard.writeText("https://arhan-kisa.vercel.app/play"); e.target.textContent = "Kopyalandı / Copied"; }
+  catch (_) { e.target.textContent = "arhan-kisa.vercel.app/play"; }
+});
+</script>
+</body>
+</html>

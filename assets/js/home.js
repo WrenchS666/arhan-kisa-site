@@ -27,6 +27,7 @@
       <dl class="meta3"><div><dt>Tech</dt>${dd(p.tech, "engine")}</div><div><dt>Role</dt>${dd(p.role, "role")}</div><div><dt>Status</dt>${dd(p.status, "status")}</div></dl>
       <div class="pills">
         ${p.caseStudy ? `<a class="pill w" href="${e(p.caseStudy)}">Read the case study →</a>` : ""}
+        ${p.play ? `<a class="pill v" href="${e(p.play)}">Download the game ↓</a>` : ""}
         ${p.repo ? `<a class="pill" href="${e(p.repo)}" target="_blank" rel="noopener">${U.gh}${e(p.repoLabel || "Repository")} ↗</a>` : ""}
         ${p.build ? `<a class="pill" href="${e(p.build)}" target="_blank" rel="noopener">Build ↗</a>` : ""}
       </div>`;

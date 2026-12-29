@@ -63,7 +63,8 @@ window.PROJECTS = [
     tags: ["Motion matching", "Replication", "Zombie AI", "Parkour"],
     image: "assets/img/projects/last-exit/env-1.jpg",
     repo: "https://github.com/WrenchS666/LastExit-Game",
-    repoLabel: "Download & play",
+    repoLabel: "GitHub",
+    play: "/play",
     caseStudy: "last-exit.html",
   },
   {
