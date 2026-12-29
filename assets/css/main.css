@@ -245,7 +245,7 @@ pre.code .a{color:var(--ac-2)}
 .mgrid > .frame{min-width:0}
 .m-a{grid-column:1/9;aspect-ratio:16/9}.m-b{grid-column:9/13}
 .m-c{grid-column:1/13;aspect-ratio:16/9}.m-d{grid-column:1/7;aspect-ratio:4/3}.m-e{grid-column:7/13;aspect-ratio:4/3}
-.m-f{grid-column:1/13;aspect-ratio:16/7}
+.m-f{grid-column:1/13;aspect-ratio:16/7}.m-w{aspect-ratio:16/9}
 .fig{aspect-ratio:16/9;margin-top:clamp(20px,3vw,36px)}
 .figcap{margin-top:8px}
 .stat-l{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}

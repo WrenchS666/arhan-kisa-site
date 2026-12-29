@@ -31,6 +31,7 @@
         <a href="#architecture">Architecture</a>
         <a href="#network">Network</a>
         <a href="#testing">Testing</a>
+        <a href="#challenges">Problems</a>
         <a href="#status">Status</a>
       </nav>
       <a class="pill v" href="index.html#work">All work</a>
@@ -256,7 +257,7 @@ Tools/        editor-Python generators &amp; tests</pre>
       <p class="lede rv">Grayhollow has 413 zombie zones. Only residents near a player exist as actors, 32 at most. On top of them a horde comes every minute or so: a warning, 45 seconds of pressure from the streets, then quiet, and each wave is bigger.</p>
       <div class="two rv">
         <div>
-          <p class="body">They see (21 m, 120° cone) and hear. Sprinting, landing and vaulting make noise; walking and crouching are silent. The state machine goes from idle and wander to investigate, chase, attack and search. Zombies cannot vault, mantle or climb, so <b>parkour is the escape</b>.</p>
+          <p class="body">They see (21 m, 120° cone) and hear. Sprinting, landing and vaulting make noise; walking and crouching are silent. A behavior tree takes them from idle and wander to investigate, chase, attack and search. Five natures differ in speed, weight and habits. Zombies cannot vault, mantle or climb, so <b>parkour is the escape</b>.</p>
           <p class="body">Where a zombie is hit decides how it goes down: 14 falls for head, chest, belly, shoulders, legs and kick, from the front, the back and the sides. A shot leg limps afterwards, a shot arm hangs. The server decides the hit and tells every machine which reaction to play. Changes between clips are inertialized, so nothing pops. At most five residents go after one player; the horde ignores that limit. Walks, runs and get-ups come from motion capture.</p>
         </div>
         <div class="tbl-wrap"><table class="tbl">
@@ -364,7 +365,7 @@ py Tools/run_traversal_gym_test.py</pre>
             <tr><td>Hospital, nine floors</td><td>Broken stairs, scaffold, lift shaft, beams, helipad on the roof</td></tr>
           </tbody></table></div>
         <p class="body">Python writes the whole plan, the terrain and the building meshes, and an editor script imports and places them: 1,458 pieces and about 24,800 trees and plants. Many surfaces, plants and props are Poly Haven scans. The houses with their furnished rooms, the clock tower, the generators, the saw line and the rescue helicopter are modelled in Blender 5.3 by Python scripts. Re-running it replaces only generated actors.</p>
-        <p class="body"><span class="mono">L_Chinatown</span> is the second playable map, picked in the menu: a 1990s Chinatown between New York and Hong Kong, at night, in rain, fog and neon. It is built by the same scripts.</p>
+        <p class="body"><span class="mono">L_Chinatown</span> is the second playable map, picked in the menu: a 1990s Chinatown between New York and Hong Kong, at night, in rain, fog and neon. It is built by the same scripts. All 149 roofs inside the town are one network of stairs, ladders, decks and planks.</p>
         <p class="body">A test map, <span class="mono">L_TraversalGym</span>, checks level-design rules taken from THE FINALS: climbable facades, breakable glass, ladders, an open elevator, a roof bridge and a street barricade. A scripted two-player test at 100 ms lag uses every one of them.</p>
       </div>
       <div class="mgrid rv">
@@ -372,15 +373,37 @@ py Tools/run_traversal_gym_test.py</pre>
         <div class="m-d" data-slot="le-env-2" data-label="Environment 02" data-alt="Living room with patterned wallpaper, sofa, rug and grandfather clock"></div>
         <div class="m-e" data-slot="le-env-3" data-label="Environment 03" data-alt="Chinatown main street at night with neon signs and fruit stalls"></div>
       </div>
-      <p class="k figcap">In-engine, 24 December 2026.</p>
+      <p class="k figcap">In-engine. Grayhollow: 24 December 2026. Chinatown: 29 December 2026.</p>
     </div>
   </div>
 </section>
 
-<!-- .11 PERFORMANCE -->
+<!-- .11 INTERFACE -->
+<section class="ch" id="interface">
+  <div class="row">
+    <div class="a"><div class="h-ix">.11</div><p class="k">Interface design</p></div>
+    <div class="span-bc">
+      <h2 class="big rv">Signs of an<br>evacuation</h2>
+      <p class="lede rv">Menu, lobby and HUD share one idea: exit signs over the recording of a body camera. The selected menu line is an exit sign.</p>
+      <div class="two rv">
+        <p class="body">Green is the way out, amber is power, red is danger. Colour never stands alone: each squad also has a shape, each order a pictogram. All of it is <b>Slate in C++</b>; the 32 pictograms are drawn by a Python script.</p>
+        <p class="body">In play, only what is needed stays visible. Health and ammunition step back when nothing happens to them, and the ammunition stands next to the gun. Markers at the edge of the screen never cover each other.</p>
+      </div>
+      <div class="mgrid rv">
+        <div class="m-c" data-slot="le-ui-1" data-label="Interface 01" data-alt="Main menu over a street in Chinatown, Play solo lit as a green exit sign, two map cards"></div>
+        <div class="m-c" data-slot="le-ui-2" data-label="Interface 02" data-alt="In play in Chinatown: objective plate, roof breaker markers, ammunition beside the pistol"></div>
+        <div class="m-d m-w" data-slot="le-ui-3" data-label="Interface 03" data-alt="Red sign: gas is coming, get onto a roof"></div>
+        <div class="m-e m-w" data-slot="le-ui-4" data-label="Interface 04" data-alt="Host a match: map, squads, enemy AI squads, zombies"></div>
+      </div>
+      <p class="k figcap">In-engine, L_Chinatown, 29 December 2026, scripted input.</p>
+    </div>
+  </div>
+</section>
+
+<!-- .12 PERFORMANCE -->
 <section class="ch" id="performance">
   <div class="row">
-    <div class="a"><div class="h-ix">.11</div><p class="k">Performance measurements</p></div>
+    <div class="a"><div class="h-ix">.12</div><p class="k">Performance measurements</p></div>
     <div class="span-bc">
       <h2 class="big rv">Performance</h2>
       <div class="perf rv">
@@ -393,13 +416,18 @@ py Tools/run_traversal_gym_test.py</pre>
   </div>
 </section>
 
-<!-- .12 CHALLENGES -->
+<!-- .13 CHALLENGES -->
 <section class="ch" id="challenges">
   <div class="row">
-    <div class="a"><div class="h-ix">.12</div><p class="k">Development challenges</p></div>
+    <div class="a"><div class="h-ix">.13</div><p class="k">Development challenges</p></div>
     <div class="span-bc">
       <h2 class="big rv">Problems solved</h2>
+      <p class="lede rv">The full log, with the detours and what is still open, is in the repository: <a href="https://github.com/WrenchS666/LastExit/blob/main/Docs/DevLog.md" target="_blank" rel="noopener" style="text-decoration:underline">Docs/DevLog.md</a>.</p>
       <ul class="chal rv">
+        <li><h3>Models stood in each other on both maps</h3><p><small>Fix</small>The plan was checked with collision boxes, but a player sees triangles. A tool now compares the visible triangles of the finished level and moves loose things to the nearest free place. Its first result was wrong, because it read symmetric meshes mirrored; it was thrown away and calculated again. A second pass over the rebuilt maps found three tiny overlaps in one and none in the other.</p></li>
+        <li><h3>A crash on the first jump of the second match</h3><p><small>Fix</small>It only appeared in the first match over Steam. A loaded asset sat in a plain static pointer and was collected on the way to the next map. Such references are now held where the garbage collector sees them.</p></li>
+        <li><h3>Lag for the guest over Steam</h3><p><small>Fix</small>The Steam network driver does not inherit the rates of the normal one and falls back to 15 KB/s per player. It has its own rates now.</p></li>
+        <li><h3>The editor crashed while rebuilding a material</h3><p><small>Fix</small>The open level was still using it. New materials get a new name, and the work runs in small steps in separate editor sessions.</p></li>
         <li><h3>Windows couldn't be vaulted in merged building meshes</h3><p><small>Fix</small>The top trace used to start at the sweep's impact point, which could sit inside the sill or lintel. It now starts at the top of the traversal band and steps down 15 cm at a time until it starts outside geometry, so it finds the sill under any lintel.</p></li>
         <li><h3>Traversal RPCs and movement RPCs arrive separately</h3><p><small>Fix</small>The server starts its traversal copy on the first client move made with it running, trusts positions only along the validated path, and ends it after the move on which the client left.</p></li>
         <li><h3>Epic's sample trusts the client</h3><p><small>Fix</small>The Game Animation Sample leaves traversal to the client. Here the server scans the obstacle again, rejects clips from outside the traversal set and keeps positions under its own control.</p></li>
@@ -410,10 +438,10 @@ py Tools/run_traversal_gym_test.py</pre>
   </div>
 </section>
 
-<!-- .13 STATUS -->
+<!-- .14 STATUS -->
 <section class="ch" id="status">
   <div class="row">
-    <div class="a"><div class="h-ix">.13</div><p class="k">Feature status</p></div>
+    <div class="a"><div class="h-ix">.14</div><p class="k">Feature status</p></div>
     <div class="span-bc">
       <h2 class="big rv">What exists today</h2>
       <div class="stat-l rv"><span class="st tested">Tested in play</span><span class="st impl">Implemented</span><span class="st prog">In progress — awaiting test</span><span class="st plan">Planned</span></div>
@@ -428,7 +456,7 @@ py Tools/run_traversal_gym_test.py</pre>
         <li><b>Zombies</b><p>Sight and hearing, chase, attack, search, 413 population zones, extraction pressure</p><span class="st tested">Tested</span></li>
         <li><b>Horde waves</b><p>Warning, surge, calm; bigger each time, the same clock on every machine</p><span class="st tested">Tested</span></li>
         <li><b>Chinatown map</b><p>Second map, chosen in the menu; 1990s, night, neon, rain</p><span class="st impl">Implemented</span></li>
-        <li><b>Menu, lobby, Steam sessions</b><p>Host, join, squads, ready, chat; Steam invites await a two-machine test</p><span class="st impl">Implemented</span></li>
+        <li><b>Interface, lobby, Steam sessions</b><p>Host, join, squads, ready, chat; the new interface awaits a two-machine test</p><span class="st impl">Implemented</span></li>
         <li><b>Zombie hit reactions</b><p>14 falls by body part and side, get-ups, limping, blood; the new falls are tested in single player</p><span class="st tested">Tested</span></li>
         <li><b>Pistol &amp; weapon light</b><p>Magazine, reload, recoil; noise draws zombies</p><span class="st tested">Tested</span></li>
         <li><b>Kick &amp; grapple hook</b><p>Knocks zombies down; pulls the player up to 28 m, predicted</p><span class="st tested">Tested</span></li>
@@ -449,17 +477,17 @@ py Tools/run_traversal_gym_test.py</pre>
   </div>
 </section>
 
-<!-- .14 ROADMAP -->
+<!-- .15 ROADMAP -->
 <section class="ch" id="roadmap">
   <div class="row">
-    <div class="a"><div class="h-ix">.14</div><p class="k">Future development</p></div>
+    <div class="a"><div class="h-ix">.15</div><p class="k">Future development</p></div>
     <div class="span-bc">
       <h2 class="big rv">Roadmap</h2>
       <div class="road rv">
         <div class="done"><span class="k"><i>Phases 1–3</i></span><h3>Foundation, movement, multiplayer</h3><ul><li class="ok">C++ project, generators</li><li class="ok">Motion-matched movement</li><li class="ok">Listen-server validation</li><li>Teammate HUD test</li><li class="ok">AI companion</li></ul></div>
         <div><span class="k">Phase 4</span><h3>Combat</h3><ul><li class="ok">Zombies: population, AI, hits</li><li class="ok">Pistol: hitscan, reload, recoil</li><li class="ok">Kick, grapple hook</li></ul></div>
         <div><span class="k">Phase 5</span><h3>Downed &amp; extraction</h3><ul><li>Play-test the revive</li><li>Play-test the downed state</li><li class="ok">Generators, gates, helicopter flow</li></ul></div>
-        <div><span class="k">Phases 6–7</span><h3>Polish</h3><ul><li class="ok">Environment art, sound</li><li>Helicopter model</li><li class="ok">Sessions, lobby</li><li>Replication Graph</li></ul></div>
+        <div><span class="k">Phases 6–7</span><h3>Polish</h3><ul><li class="ok">Environment art, sound</li><li class="ok">Helicopter model</li><li class="ok">Interface</li><li class="ok">Sessions, lobby</li><li>Replication Graph</li></ul></div>
       </div>
       <p class="credits rv">Third-party content: animation system and animations from Epic's Game Animation Sample (UE-only licence); the player character from Mixamo; surfaces, plants and props from Poly Haven (CC0); zombie bodies based on MakeHuman (CC0); some zombie movements from the CMU Graphics Lab motion capture database (mocap.cs.cmu.edu). The other zombie animations, the pistol, the buildings, all gameplay code, tools and level generation are the project's own. Details are in the repository's ThirdPartyAssets.md.</p>
     </div>

@@ -47,7 +47,7 @@
                                   : `<span class="pill" aria-disabled="true" title="Set SITE.cv in assets/js/content.js">Download CV <em>soon</em></span>`;
       if (w === "contact") return `<a class="pill" href="index.html#contact">Contact →</a>`;
       if (w === "work") return `<a class="pill w lg" href="index.html#work">View projects →</a>`;
-      if (w === "repo") return `<a class="pill" href="https://github.com/WrenchS666/LastExit/tree/gasp-rebuild" target="_blank" rel="noopener">${gh}Repository ↗</a>`;
+      if (w === "repo") return `<a class="pill" href="https://github.com/WrenchS666/LastExit" target="_blank" rel="noopener">${gh}Repository ↗</a>`;
       if (w === "case") return `<a class="pill w" href="last-exit.html">Read the case study →</a>`;
       return "";
     }).join("");

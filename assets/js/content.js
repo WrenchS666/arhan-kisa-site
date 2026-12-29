@@ -35,6 +35,10 @@ window.MEDIA = {
   "le-env-1":       "assets/img/projects/last-exit/env-1.jpg",          // 16:9 white house
   "le-env-2":       "assets/img/projects/last-exit/env-2.jpg",          // 4:3 living room
   "le-env-3":       "assets/img/projects/last-exit/env-3.jpg",          // 4:3 Chinatown
+  "le-ui-1":        "assets/img/projects/last-exit/ui-1.jpg",           // 16:9 main menu
+  "le-ui-2":        "assets/img/projects/last-exit/ui-2.jpg",           // 16:9 in play
+  "le-ui-3":        "assets/img/projects/last-exit/ui-3.jpg",           // 16:9 gas warning
+  "le-ui-4":        "assets/img/projects/last-exit/ui-4.jpg",           // 16:9 host a match
   "le-arch":        "assets/img/projects/last-exit/architecture.png",   // architecture diagram (PNG/SVG)
   "le-traversal":   "assets/img/projects/last-exit/traversal.png",      // traversal flow diagram (PNG/SVG)
 };
@@ -58,7 +62,7 @@ window.PROJECTS = [
     status: "Prototype · in development",
     tags: ["Motion matching", "Replication", "Zombie AI", "Parkour"],
     image: "assets/img/projects/last-exit/env-1.jpg",
-    repo: "https://github.com/WrenchS666/LastExit/tree/gasp-rebuild",
+    repo: "https://github.com/WrenchS666/LastExit",
     caseStudy: "last-exit.html",
   },
   {
@@ -162,6 +166,6 @@ window.PROJECTS = [
     status: "In use",
     tags: ["Editor scripting", "Automated tests"],
     image: "assets/img/projects/le-tools/cover.jpg",
-    repo: "https://github.com/WrenchS666/LastExit/tree/gasp-rebuild/Tools",
+    repo: "https://github.com/WrenchS666/LastExit/tree/main/Tools",
   },
 ];
