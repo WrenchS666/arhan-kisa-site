@@ -33,6 +33,7 @@
         <a href="#testing">Testing</a>
         <a href="#challenges">Problems</a>
         <a href="#status">Status</a>
+        <a href="/journey">Journey</a>
       </nav>
       <a class="pill v" href="index.html#work">All work</a>
     </div>
@@ -422,7 +423,7 @@ py Tools/run_traversal_gym_test.py</pre>
     <div class="a"><div class="h-ix">.13</div><p class="k">Development challenges</p></div>
     <div class="span-bc">
       <h2 class="big rv">Problems solved</h2>
-      <p class="lede rv">The full log, with the detours and what is still open, is on GitHub: <a href="https://github.com/WrenchS666/LastExit-Game/blob/main/DevLog.md" target="_blank" rel="noopener" style="text-decoration:underline">DevLog.md</a>.</p>
+      <p class="lede rv">The full log, with the detours and what is still open, is on GitHub: <a href="https://github.com/WrenchS666/LastExit-Game/blob/main/DevLog.md" target="_blank" rel="noopener" style="text-decoration:underline">DevLog.md</a>. Every stage of the game in pictures: <a href="/journey" style="text-decoration:underline">the journey</a>.</p>
       <ul class="chal rv">
         <li><h3>Models stood in each other on both maps</h3><p><small>Fix</small>The plan was checked with collision boxes, but a player sees triangles. A tool now compares the visible triangles of the finished level and moves loose things to the nearest free place. Its first result was wrong, because it read symmetric meshes mirrored; it was thrown away and calculated again. A second pass over the rebuilt maps found three tiny overlaps in one and none in the other.</p></li>
         <li><h3>A crash on the first jump of the second match</h3><p><small>Fix</small>It only appeared in the first match over Steam. A loaded asset sat in a plain static pointer and was collected on the way to the next map. Such references are now held where the garbage collector sees them.</p></li>
